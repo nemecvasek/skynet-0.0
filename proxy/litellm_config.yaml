@@ -1,0 +1,50 @@
+# A short LiteLLM proxy configuration: one role, two free slots behind it.
+#
+# A run asks for a role ("worker-free"), never for a model, so a model can be
+# swapped here without touching anything else. Keys come from environment variables;
+# nothing secret belongs in this file.
+#
+# THE ROTATION. Both slots carry the same model_name. `order` says which one is
+# asked first. When slot 1 answers 429 (out of quota), it is rested for
+# `cooldown_time` seconds and slot 2 takes the request, so a card carries on in the
+# middle of its work. On another error or a timeout slot 2 also answers, but slot 1 is
+# rested only after repeated failures, so a stalled provider makes each request slow.
+#
+# TO ADD A SLOT, copy a block and raise its `order`. A quota belongs to the
+# account, not to the key: a second key on the same account adds nothing, and
+# providers have rules about holding several accounts. What a slot really buys
+# is another provider.
+#
+# FREE MODELS MAY TRAIN ON WHAT YOU SEND. Free model names also come and go;
+# these two answered in December 2026.
+
+model_list:
+  - model_name: worker-free
+    litellm_params:
+      model: openrouter/nvidia/nemotron-3.5-super-vl:free
+      api_key: os.environ/OPENROUTER_API_KEY
+      timeout: 30        # seconds; a stalled provider must hand over soon
+      order: 1
+
+  - model_name: worker-free
+    litellm_params:
+      model: gemini/gemini-3.8-flash
+      api_key: os.environ/GEMINI_API_KEY
+      timeout: 30
+      order: 2
+
+# A paid model gets a role of its own (say, "worker-paid"), and a run asks for
+# that role by name. Never put it behind a free role: a fallback reacts to a provider's
+# error, not to bad code, so it could only spend money.
+
+router_settings:
+  num_retries: 2
+  retry_after: 2         # seconds before a retry
+  cooldown_time: 30      # seconds a slot out of quota is skipped
+
+litellm_settings:
+  num_retries: 2
+  request_timeout: 600   # limit for a whole request; a slot gives up after its own
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
