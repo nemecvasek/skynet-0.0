@@ -17,7 +17,7 @@ The aim is efficiency, which means four things at once:
 - **Fit.** Each task goes to the suitable model, which is not always the cheapest one.
 - **Continuity.** A short set of documents keeps every important decision and lesson, so that any new session can carry on.
 
-The workflow is not tied to one provider. What stays is the roles (lead, worker, reviewer), while the models behind them change whenever a better or cheaper one comes. In the current setup Claude leads, and GPT, Gemini, Qwen, Muse, Nemotron and others write, review or read.
+The workflow is not tied to one provider. What stays is the roles (lead, worker, reviewer), while the models behind them change whenever a better or cheaper one comes. In the current setup Claude leads, and GPT, Gemini, Qwen and others write, review or read.
 
 It is also meant for people who do not read code. The owner of the project decides what should be built and judges the result. The rest is on the models and the programs.
 
@@ -43,7 +43,7 @@ The rule behind the table is simple. Where a program can check the result, the c
 | Agent | What it does | Model now (December 2026) |
 |---|---|---|
 | Lead | plans, writes cards and tests, reads and accepts the change | Claude Opus 5.6 |
-| Workers | write the code, in this order until one passes | Qwen4 35B-A3B on the local computer (small cards), Muse Ember 1.1 (free), Claude Haiku 5.5, GPT-6.2 Sol |
+| Workers | write the code, in this order until one passes | Qwen4 35B-A3B on the local computer (small cards), Claude Haiku 5.5, GPT-6.2 Sol |
 | [Plan-reviewer](agents/plan-reviewer.md) | checks the facts a plan stands on, and asks which wrong result would still pass its tests | Claude Opus, for important changes Claude Fable 5.2 |
 | Outside view | a model from another provider reads the finished change and makes claims about what is wrong (for important changes a second Claude model does the same beside it) | GPT-6.2 Sol, for important changes GPT-6.3 Astra and Claude Fable 5.2 |
 | [Breaker](agents/breaker.md) | tries to make the change fail, and proves or drops each claim of the outside view | Claude Opus |
