@@ -43,7 +43,7 @@ The rule behind the table is simple. Where a program can check the result, the c
 | Agent | What it does | Model now (December 2026) |
 |---|---|---|
 | Lead | plans, writes cards and tests, reads and accepts the change | Claude Opus 5.6 |
-| Workers | write the code, in this order until one passes | Qwen4 35B-A3B on the local computer (small cards), Claude Haiku 5.5, GPT-6.2 Sol |
+| Workers | write the code, in this order until one passes | Qwen4 35B-A3B on the local computer (small cards), Nemotron 3.5 Super, or Gemini 3.8 Flash when it is out of quota or fails (both on free keys), Claude Haiku 5.5, GPT-6.2 Sol |
 | [Plan-reviewer](agents/plan-reviewer.md) | checks the facts a plan stands on, and asks which wrong result would still pass its tests | Claude Opus, for important changes Claude Fable 5.2 |
 | Outside view | a model from another provider reads the finished change and makes claims about what is wrong (for important changes a second Claude model does the same beside it) | GPT-6.2 Sol, for important changes GPT-6.3 Astra and Claude Fable 5.2 |
 | [Breaker](agents/breaker.md) | tries to make the change fail, and proves or drops each claim of the outside view | Claude Opus |
@@ -130,7 +130,7 @@ You do not need all of this. Claude Code, LiteLLM and two free keys are enough f
 
 ## Try it: one card by hand
 
-You need Git (with your name and e-mail set), Python with `pytest` and `ruff`, [Claude Code](https://claude.com/claude-code), LiteLLM (`pip install "litellm[proxy]"`), and a free key from OpenRouter and from Google AI Studio. The commands are for a Bash shell (on Windows, Git Bash). If your system knows only `python3`, write that instead of `python`, also in `example/card.md`.
+You need Git (with your name and e-mail set), Python with `pytest` and `ruff`, [Claude Code](https://claude.com/claude-code), LiteLLM (`pip install "litellm[proxy]==1.106.6"`), and a free key from OpenRouter and from Google AI Studio. The commands are for a Bash shell (on Windows, Git Bash). If your system knows only `python3`, write that instead of `python`, also in `example/card.md`.
 
 **1. Copy the reviewers** to where Claude Code looks for them. If you already have agents with these names, save them first, because the command overwrites them.
 
